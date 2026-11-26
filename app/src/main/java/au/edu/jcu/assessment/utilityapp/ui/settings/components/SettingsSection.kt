@@ -9,7 +9,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-/** A titled group of related settings, so every section on the screen looks the same. */
+/**
+ * A titled group of related settings, so every section on the screen looks the same.
+ * 一组带标题的相关设置，使屏幕上每个分区的外观保持一致。
+ */
 @Composable
 fun SettingsSection(
     title: String,

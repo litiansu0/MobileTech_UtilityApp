@@ -10,8 +10,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import au.edu.jcu.assessment.utilityapp.domain.model.TemperatureUnit
 
-/** Two-option toggle between °C and °F (Material 3 segmented button). */
-@OptIn(ExperimentalMaterial3Api::class) // Segmented buttons are still experimental in Material 3 1.3.
+/**
+ * Two-option toggle between °C and °F (Material 3 segmented button).
+ * 在 °C 与 °F 之间切换的二选一开关（Material 3 分段按钮）。
+ */
+@OptIn(ExperimentalMaterial3Api::class) // Segmented buttons are still experimental in Material 3 1.3.（分段按钮在 Material 3 1.3 中仍属实验性 API。）
 @Composable
 fun TemperatureUnitSelector(
     selected: TemperatureUnit,

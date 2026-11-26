@@ -256,6 +256,7 @@ val unspecified_scheme = ColorFamily(
 fun MobileTech_UtilityAppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
+    // 动态取色仅在 Android 12 及以上版本可用
     dynamicColor: Boolean = false,
     content: @Composable() () -> Unit
 ) {

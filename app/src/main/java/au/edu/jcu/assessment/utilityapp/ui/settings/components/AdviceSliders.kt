@@ -14,7 +14,10 @@ import kotlin.math.roundToInt
 
 private const val UMBRELLA_STEP_PERCENT = 10
 
-/** Rain chance (%) at which the main screen starts suggesting an umbrella. */
+/**
+ * Rain chance (%) at which the main screen starts suggesting an umbrella.
+ * 主屏幕开始建议带伞时的降雨概率（%）阈值。
+ */
 @Composable
 fun UmbrellaThresholdSlider(
     percent: Int,
@@ -31,7 +34,10 @@ fun UmbrellaThresholdSlider(
     )
 }
 
-/** Personal "I feel the cold / heat" adjustment for the clothing advice. */
+/**
+ * Personal "I feel the cold / heat" adjustment for the clothing advice.
+ * 针对穿衣建议的个人“我怕冷 / 怕热”调节。
+ */
 @Composable
 fun ColdOffsetSlider(
     degrees: Int,
@@ -53,7 +59,10 @@ fun ColdOffsetSlider(
     )
 }
 
-/** A Material [Slider] that snaps to whole-number steps and shows a text label above it. */
+/**
+ * A Material [Slider] that snaps to whole-number steps and shows a text label above it.
+ * 一个 Material [Slider]，按整数步长吸附，并在上方显示文字标签。
+ */
 @Composable
 private fun IntSlider(
     label: String,
@@ -64,6 +73,7 @@ private fun IntSlider(
     modifier: Modifier = Modifier,
 ) {
     // Slider's "steps" counts the stops between the two ends, e.g. 0..100 by 10 → 9 stops.
+    // Slider 的 "steps" 指两端之间的停靠点数量，例如 0..100 步长 10 → 9 个停靠点。
     val stopsBetweenEnds = (range.last - range.first) / step - 1
     Column(modifier = modifier) {
         Text(text = label, style = MaterialTheme.typography.bodyMedium)

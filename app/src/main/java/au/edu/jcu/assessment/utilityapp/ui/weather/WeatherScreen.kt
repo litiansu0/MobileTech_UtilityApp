@@ -34,7 +34,10 @@ import au.edu.jcu.assessment.utilityapp.ui.weather.components.LocationHeader
 import au.edu.jcu.assessment.utilityapp.ui.weather.components.MetricTiles
 import au.edu.jcu.assessment.utilityapp.ui.weather.components.SunTimesCard
 
-/** Main (Today) tab. Connects the [WeatherViewModel] to the stateless [WeatherContent]. */
+/**
+ * Main (Today) tab. Connects the [WeatherViewModel] to the stateless [WeatherContent].
+ * 主（今日）标签页。将 [WeatherViewModel] 连接到无状态的 [WeatherContent]。
+ */
 @Composable
 fun WeatherScreen(
     modifier: Modifier = Modifier,
@@ -44,7 +47,10 @@ fun WeatherScreen(
     WeatherContent(uiState = uiState, onRefresh = viewModel::refresh, modifier = modifier)
 }
 
-/** Draws one [WeatherUiState]. Has no ViewModel, so it can be previewed and tested on its own. */
+/**
+ * Draws one [WeatherUiState]. Has no ViewModel, so it can be previewed and tested on its own.
+ * 绘制一个 [WeatherUiState]。不依赖 ViewModel，因此可以单独预览和测试。
+ */
 @Composable
 fun WeatherContent(
     uiState: WeatherUiState,
@@ -58,7 +64,7 @@ fun WeatherContent(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class) // PullToRefreshBox is still experimental in Material 3 1.3.
+@OptIn(ExperimentalMaterial3Api::class) // PullToRefreshBox is still experimental in Material 3 1.3.（PullToRefreshBox 在 Material 3 1.3 中仍属实验性 API。）
 @Composable
 private fun WeatherDetails(
     state: WeatherUiState.Success,
@@ -67,6 +73,8 @@ private fun WeatherDetails(
 ) {
     // Pull down to refresh. The indicator also shows when the refresh button is tapped,
     // because both set isRefreshing in the ViewModel.
+    // 下拉即可刷新。点击刷新按钮时也会显示该指示器，
+    // 因为两者都会设置 ViewModel 中的 isRefreshing。
     PullToRefreshBox(
         isRefreshing = state.isRefreshing,
         onRefresh = onRefresh,
@@ -137,6 +145,7 @@ private fun ErrorState(reason: ErrorReason, onRetry: () -> Unit, modifier: Modif
 }
 
 // ---- Previews (sample data from PreviewData, no network) ----
+// ---- 预览（使用 PreviewData 中的示例数据，不联网）----
 
 @PreviewLightDark
 @Composable
@@ -146,7 +155,10 @@ private fun WeatherSuccessPreview() {
     }
 }
 
-/** Checks the layout still works when the user has made system text 1.5× larger. */
+/**
+ * Checks the layout still works when the user has made system text 1.5× larger.
+ * 检查用户将系统字体放大到 1.5 倍时布局是否仍然正常。
+ */
 @Preview(name = "Large text", showBackground = true, fontScale = 1.5f)
 @Composable
 private fun WeatherLargeTextPreview() {

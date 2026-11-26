@@ -12,9 +12,10 @@ import org.junit.Test
 
 class OutfitAdvisorTest {
 
-    private val defaultSettings = UserSettings() // umbrella threshold 40 %, cold offset 0
+    private val defaultSettings = UserSettings() // umbrella threshold 40 %, cold offset 0（雨伞阈值 40 %，怕冷调节 0）
 
     // ---- Umbrella ----
+    // ---- 雨伞 ----
 
     @Test
     fun umbrella_notNeeded_whenChanceBelowThreshold() {
@@ -39,12 +40,13 @@ class OutfitAdvisorTest {
 
     @Test
     fun umbrella_needed_whenRainingNow_evenIfChanceIsLow() {
-        val advice = advise(weather(weatherCode = 61, rainChance = 5)) // 61 = light rain
+        val advice = advise(weather(weatherCode = 61, rainChance = 5)) // 61 = light rain（61 = 小雨）
         assertEquals(UmbrellaReason.RAINING_NOW, advice.umbrella.reason)
         assertEquals(5, advice.umbrella.rainChance)
     }
 
     // ---- UV ----
+    // ---- 紫外线 ----
 
     @Test
     fun uvLevel_usesWhoBands() {
@@ -60,12 +62,14 @@ class OutfitAdvisorTest {
     @Test
     fun uvAdvice_usesTodaysMaximum_notCurrentReading() {
         // Early morning: UV is 1 now but will reach 8 at midday.
+        // 清晨：当前紫外线为 1，但中午会达到 8。
         val advice = advise(weather(uvNow = 1.0, uvMax = 8.05))
         assertEquals(8, advice.uvIndexMax)
         assertEquals(UvLevel.VERY_HIGH, advice.uvLevel)
     }
 
     // ---- Clothing ----
+    // ---- 穿衣 ----
 
     @Test
     fun clothing_bandsByFeelsLikeCelsius() {
@@ -79,19 +83,21 @@ class OutfitAdvisorTest {
 
     @Test
     fun clothing_coldOffsetMakesItFeelColder() {
-        val weather = weather(feelsLike = 23.0) // WARM normally
-        val advice = advise(weather, defaultSettings.copy(coldOffset = 3)) // treated as 20°C
+        val weather = weather(feelsLike = 23.0) // WARM normally（正常情况下为 WARM）
+        val advice = advise(weather, defaultSettings.copy(coldOffset = 3)) // treated as 20°C（按 20°C 处理）
         assertEquals(ClothingLevel.MILD, advice.clothing)
     }
 
     @Test
     fun clothing_convertsFahrenheitBeforeChoosingBand() {
         // 77°F = 25°C, so the band must be WARM, not HOT (as 77 read as °C would be).
+        // 77°F = 25°C，因此区间应为 WARM 而非 HOT（若把 77 当作 °C 才会是 HOT）。
         val advice = advise(weather(feelsLike = 77.0, unit = TemperatureUnit.FAHRENHEIT))
         assertEquals(ClothingLevel.WARM, advice.clothing)
     }
 
     // ---- Wind ----
+    // ---- 风 ----
 
     @Test
     fun wind_onlyMentionedWhenStrong() {
@@ -100,11 +106,15 @@ class OutfitAdvisorTest {
     }
 
     // ---- Helpers ----
+    // ---- 辅助方法 ----
 
     private fun advise(weather: Weather, settings: UserSettings = defaultSettings) =
         OutfitAdvisor.advise(weather, settings)
 
-    /** A mild, dry, calm day; each test overrides only the values it cares about. */
+    /**
+     * A mild, dry, calm day; each test overrides only the values it cares about.
+     * 温和、干燥、无风的一天；每个测试只覆盖自己关心的值。
+     */
     private fun weather(
         feelsLike: Double = 20.0,
         unit: TemperatureUnit = TemperatureUnit.CELSIUS,

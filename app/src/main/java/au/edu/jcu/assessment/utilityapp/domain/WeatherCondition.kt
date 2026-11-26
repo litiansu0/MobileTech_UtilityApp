@@ -3,6 +3,9 @@ package au.edu.jcu.assessment.utilityapp.domain
 /**
  * Human-readable weather condition for a WMO weather code, as returned by Open-Meteo.
  * Code table: https://open-meteo.com/en/docs (section "WMO Weather interpretation codes").
+ *
+ * Open-Meteo 返回的 WMO 天气代码所对应的易读天气状况。
+ * 代码表：https://open-meteo.com/en/docs（"WMO Weather interpretation codes" 一节）。
  */
 enum class WeatherCondition(
     val description: String,
@@ -24,11 +27,17 @@ enum class WeatherCondition(
     THUNDERSTORM("Thunderstorm", "⛈️"),
     UNKNOWN("Unknown", "🌡️");
 
-    /** True when rain is falling now (drizzle, rain, showers or a storm). */
+    /**
+     * True when rain is falling now (drizzle, rain, showers or a storm).
+     * 当前正在下雨时为 true（毛毛雨、雨、阵雨或雷暴）。
+     */
     val isRainy: Boolean
         get() = this in RAINY_CONDITIONS
 
-    /** Emoji icon for the condition; some conditions use a different icon at night. */
+    /**
+     * Emoji icon for the condition; some conditions use a different icon at night.
+     * 天气状况对应的 emoji 图标；部分状况在夜间使用不同的图标。
+     */
     fun emoji(isDay: Boolean): String = if (isDay) dayEmoji else nightEmoji
 
     companion object {

@@ -20,7 +20,10 @@ import au.edu.jcu.assessment.utilityapp.ui.preview.PreviewData
 import au.edu.jcu.assessment.utilityapp.ui.preview.PreviewSurface
 import au.edu.jcu.assessment.utilityapp.ui.weather.formatTime
 
-/** Today's sunrise and sunset, in the city's local time. */
+/**
+ * Today's sunrise and sunset, in the city's local time.
+ * 今天的日出和日落时间，按城市当地时间显示。
+ */
 @Composable
 fun SunTimesCard(weather: Weather, modifier: Modifier = Modifier) {
     Card(modifier = modifier.fillMaxWidth()) {

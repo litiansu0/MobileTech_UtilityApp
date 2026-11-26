@@ -1,18 +1,18 @@
 <resources>
     <string name="app_name">OOTD</string>
 
-    <!-- Bottom navigation -->
+    <!-- Bottom navigation / 底部导航 -->
     <string name="tab_today">Today</string>
     <string name="tab_settings">Settings</string>
 
-    <!-- Weather (main) screen -->
+    <!-- Weather (main) screen / 天气（主）屏幕 -->
     <string name="weather_updated_at">Updated %1$s</string>
     <string name="weather_refresh">Refresh weather</string>
     <string name="weather_loading">Loading weather…</string>
     <string name="weather_feels_like">Feels like %1$s</string>
     <string name="weather_high_low">High %1$s · Low %2$s</string>
 
-    <!-- Detail tiles and sunrise/sunset card -->
+    <!-- Detail tiles and sunrise/sunset card / 详情小卡片与日出/日落卡片 -->
     <string name="tile_rain">Rain today</string>
     <string name="tile_uv">UV now</string>
     <string name="tile_wind">Wind</string>
@@ -28,7 +28,7 @@
     <string name="sun_sunrise">Sunrise</string>
     <string name="sun_sunset">Sunset</string>
 
-    <!-- Today's advice card -->
+    <!-- Today's advice card / 今日建议卡片 -->
     <string name="advice_title">Today\'s advice</string>
     <string name="advice_umbrella_raining_now">Take an umbrella – it\'s raining now</string>
     <string name="advice_umbrella_likely">Take an umbrella – %1$d%% chance of rain</string>
@@ -46,7 +46,7 @@
     <string name="advice_clothing_freezing">Freezing – heavy coat, hat and gloves</string>
     <string name="advice_wind">Windy (%1$d km/h) – umbrellas may struggle</string>
 
-    <!-- Settings screen -->
+    <!-- Settings screen / 设置屏幕 -->
     <string name="settings_title">Settings</string>
     <string name="settings_location">Location</string>
     <string name="settings_current_city">Showing weather for %1$s</string>
@@ -68,7 +68,7 @@
     <string name="metric_humidity">Humidity</string>
     <string name="metric_sun_times">Sunrise and sunset</string>
 
-    <!-- Errors -->
+    <!-- Errors / 错误提示 -->
     <string name="error_network">No internet connection. Check your connection and try again.</string>
     <string name="error_server">Couldn\'t load the weather right now. Please try again.</string>
     <string name="action_retry">Retry</string>

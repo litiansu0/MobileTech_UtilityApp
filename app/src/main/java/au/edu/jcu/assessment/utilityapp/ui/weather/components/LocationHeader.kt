@@ -19,8 +19,10 @@ import au.edu.jcu.assessment.utilityapp.ui.preview.PreviewSurface
 
 /**
  * Top row of the main screen: city name, last update time and a refresh button.
+ * 主屏幕顶部一行：城市名、最后更新时间和刷新按钮。
  *
  * @param refreshError shown under the update time when the last refresh failed, else null.
+ *     上次刷新失败时显示在更新时间下方，否则为 null。
  */
 @Composable
 fun LocationHeader(
@@ -33,7 +35,7 @@ fun LocationHeader(
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         Icon(
             imageVector = Icons.Default.LocationOn,
-            contentDescription = null, // Decorative; the city name is read out instead.
+            contentDescription = null, // Decorative; the city name is read out instead.（装饰性图标；读屏时会改为朗读城市名。）
             tint = MaterialTheme.colorScheme.primary,
         )
         Column(modifier = Modifier.weight(1f)) {

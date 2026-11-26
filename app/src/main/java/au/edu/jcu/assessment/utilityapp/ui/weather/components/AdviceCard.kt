@@ -28,7 +28,10 @@ import au.edu.jcu.assessment.utilityapp.domain.model.UserSettings
 import au.edu.jcu.assessment.utilityapp.ui.preview.PreviewData
 import au.edu.jcu.assessment.utilityapp.ui.preview.PreviewSurface
 
-/** The core "at a glance" card: one short line each for umbrella, sun protection and clothing. */
+/**
+ * The core "at a glance" card: one short line each for umbrella, sun protection and clothing.
+ * 核心的“一眼可知”卡片：雨伞、防晒和穿衣各一行简短建议。
+ */
 @Composable
 fun AdviceCard(advice: OutfitAdvice, modifier: Modifier = Modifier) {
     Card(
@@ -60,6 +63,7 @@ fun AdviceCard(advice: OutfitAdvice, modifier: Modifier = Modifier) {
 private fun AdviceRow(emoji: String, text: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         // Fixed width keeps the text lined up whatever the emoji's width.
+        // 固定宽度让文字保持对齐，不受 emoji 宽度影响。
         Text(text = emoji, fontSize = 24.sp, modifier = Modifier.width(40.dp))
         Text(text = text, style = MaterialTheme.typography.bodyLarge)
     }
@@ -122,6 +126,7 @@ private fun clothingText(level: ClothingLevel): String = stringResource(
 private fun AdviceCardPreview() {
     PreviewSurface {
         // Windy weather so the optional wind line is shown too.
+        // 大风天气，以便可选的风力提示行也会显示。
         AdviceCard(advice = OutfitAdvisor.advise(PreviewData.windyWeather, UserSettings()))
     }
 }

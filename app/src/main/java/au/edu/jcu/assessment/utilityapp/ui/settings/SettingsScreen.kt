@@ -31,7 +31,10 @@ import au.edu.jcu.assessment.utilityapp.ui.settings.components.SettingsSection
 import au.edu.jcu.assessment.utilityapp.ui.settings.components.TemperatureUnitSelector
 import au.edu.jcu.assessment.utilityapp.ui.settings.components.UmbrellaThresholdSlider
 
-/** Settings tab. Connects the [SettingsViewModel] to the stateless [SettingsContent]. */
+/**
+ * Settings tab. Connects the [SettingsViewModel] to the stateless [SettingsContent].
+ * 设置标签页。将 [SettingsViewModel] 连接到无状态的 [SettingsContent]。
+ */
 @Composable
 fun SettingsScreen(
     modifier: Modifier = Modifier,
@@ -55,7 +58,10 @@ fun SettingsScreen(
     )
 }
 
-/** Draws the settings. Has no ViewModel, so it can be previewed on its own. */
+/**
+ * Draws the settings. Has no ViewModel, so it can be previewed on its own.
+ * 绘制设置界面。不依赖 ViewModel，因此可以单独预览。
+ */
 @Composable
 fun SettingsContent(
     settings: UserSettings,
@@ -127,6 +133,7 @@ fun SettingsContent(
 }
 
 // ---- Previews (sample data only, no network) ----
+// ---- 预览（仅使用示例数据，不联网）----
 
 @Composable
 private fun SettingsPreview(
@@ -156,7 +163,10 @@ private fun SettingsDefaultPreview() {
     SettingsPreview(settings = UserSettings())
 }
 
-/** Taller canvas so the sliders and switches further down are visible too. */
+/**
+ * Taller canvas so the sliders and switches further down are visible too.
+ * 更高的画布，以便下方的滑块和开关也能显示出来。
+ */
 @Preview(name = "Full height", showBackground = true, heightDp = 1100)
 @Composable
 private fun SettingsFullHeightPreview() {

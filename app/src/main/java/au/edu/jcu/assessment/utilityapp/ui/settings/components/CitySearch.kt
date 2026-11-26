@@ -27,7 +27,10 @@ import au.edu.jcu.assessment.utilityapp.R
 import au.edu.jcu.assessment.utilityapp.domain.model.City
 import au.edu.jcu.assessment.utilityapp.ui.settings.CitySearchState
 
-/** Search box plus the matching cities. Tapping a city makes it the current city. */
+/**
+ * Search box plus the matching cities. Tapping a city makes it the current city.
+ * 搜索框以及匹配的城市列表。点击某个城市即将其设为当前城市。
+ */
 @Composable
 fun CitySearch(
     currentCity: City,
@@ -63,6 +66,7 @@ fun CitySearch(
                 }
             },
             // Searching already happens while typing, so "Search" on the keyboard just closes it.
+            // 输入时已经在搜索，所以键盘上的“搜索”键只是收起键盘。
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
         )

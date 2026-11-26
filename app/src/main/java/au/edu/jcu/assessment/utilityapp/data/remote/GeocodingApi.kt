@@ -4,7 +4,10 @@ import au.edu.jcu.assessment.utilityapp.data.remote.dto.GeocodingResponse
 import retrofit2.http.GET
 import retrofit2.http.Query
 
-/** Open-Meteo geocoding API: turns a city name into coordinates. Free, no API key needed. */
+/**
+ * Open-Meteo geocoding API: turns a city name into coordinates. Free, no API key needed.
+ * Open-Meteo 地理编码 API：将城市名转换为坐标。免费，无需 API 密钥。
+ */
 interface GeocodingApi {
 
     @GET("v1/search")

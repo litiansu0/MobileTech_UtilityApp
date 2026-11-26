@@ -13,6 +13,10 @@ import kotlinx.coroutines.flow.update
  * Holds the user's settings in memory and shares them between screens.
  * The Settings screen writes to it; the main screen observes [settings] and reacts to changes.
  * One instance lives in the AppContainer, so both screens see the same values.
+ *
+ * 在内存中保存用户设置，并在各屏幕之间共享。
+ * 设置屏幕向其写入；主屏幕观察 [settings] 并响应变化。
+ * AppContainer 中只有一个实例，因此两个屏幕看到的是相同的值。
  */
 class SettingsRepository {
 

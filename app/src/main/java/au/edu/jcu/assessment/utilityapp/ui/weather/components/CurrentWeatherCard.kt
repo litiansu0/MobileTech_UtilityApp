@@ -22,7 +22,10 @@ import au.edu.jcu.assessment.utilityapp.ui.preview.PreviewData
 import au.edu.jcu.assessment.utilityapp.ui.preview.PreviewSurface
 import au.edu.jcu.assessment.utilityapp.ui.weather.formatTemperature
 
-/** Large "at a glance" card: condition icon, current temperature, feels-like and today's range. */
+/**
+ * Large "at a glance" card: condition icon, current temperature, feels-like and today's range.
+ * 大号“一眼可知”卡片：天气图标、当前温度、体感温度以及今天的温度范围。
+ */
 @Composable
 fun CurrentWeatherCard(weather: Weather, modifier: Modifier = Modifier) {
     val condition = WeatherCondition.fromCode(weather.weatherCode)
@@ -80,6 +83,7 @@ private fun CurrentWeatherCardPreview() {
 private fun CurrentWeatherCardNightPreview() {
     PreviewSurface {
         // Clear night: shows the night emoji (🌙) instead of the sun.
+        // 晴朗的夜晚：显示夜间 emoji（🌙）而不是太阳。
         CurrentWeatherCard(weather = PreviewData.weather.copy(weatherCode = 0, isDay = false))
     }
 }

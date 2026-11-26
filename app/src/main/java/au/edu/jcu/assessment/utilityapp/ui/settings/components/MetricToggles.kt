@@ -18,7 +18,10 @@ import androidx.compose.ui.unit.dp
 import au.edu.jcu.assessment.utilityapp.R
 import au.edu.jcu.assessment.utilityapp.domain.model.Metric
 
-/** One switch per optional detail on the main screen. */
+/**
+ * One switch per optional detail on the main screen.
+ * 主屏幕上每个可选详情项对应一个开关。
+ */
 @Composable
 fun MetricToggles(
     visibleMetrics: Set<Metric>,
@@ -32,6 +35,7 @@ fun MetricToggles(
                 modifier = Modifier
                     .fillMaxWidth()
                     // The whole row is the touch target, not just the small switch.
+                    // 整行都是触摸区域，而不仅仅是那个小开关。
                     .toggleable(
                         value = checked,
                         role = Role.Switch,
@@ -46,6 +50,7 @@ fun MetricToggles(
                     modifier = Modifier.weight(1f),
                 )
                 // onCheckedChange = null: the row above already handles the tap.
+                // onCheckedChange = null：点击已由上面的整行处理。
                 Switch(checked = checked, onCheckedChange = null)
             }
         }
